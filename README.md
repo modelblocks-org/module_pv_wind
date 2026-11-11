@@ -19,8 +19,8 @@ and the `snakemake` [documentation](https://snakemake.readthedocs.io/en/stable/s
 
 Data processing steps:
 
-1.
-2.
+1. If `download_cutout: True` in config, download a cutout of ERA5 reanalysis data. If not, the module will use the cutout provided in resources/user
+2. Prepare capacity factors for the provided shapes, using the layout for weighted aggregation.
 
 ## Configuration
 <!-- Please describe how to configure this module below -->
