@@ -22,5 +22,5 @@ rule examples_nld:
         "Create capacity factors for onshore wind based on a point layout."
     default_target: True
     input:
-        "results/cutouts/era5_2017/shapes/NLD_NUTS2_onshore/layouts_point/NLD/capacityfactors_wind_onshore_3MW.nc",
-        "results/cutouts/era5_2017/shapes/NLD_NUTS2_onshore/layouts_raster/europe/capacityfactors_wind_onshore_3MW.nc",
+        "results/cutouts/MNE_2017/shapes/EUROPE_S_C1_ADM1/layouts_point/MNE/capacityfactors_wind_onshore_3MW.nc",
+        "results/cutouts/MNE_2017/shapes/EUROPE_S_C1_ADM1/layouts_raster/MNE/capacityfactors_wind_onshore_3MW.nc",

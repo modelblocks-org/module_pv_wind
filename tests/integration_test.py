@@ -28,11 +28,11 @@ def integration_path(user_path: Path, module_path: Path):
         shutil.rmtree(integration_dir / "results/", ignore_errors=True)
     user_integ_dir = integration_dir / "resources/user"
     files_to_copy = [
-        "cutouts/era5_2017.nc",
-        "shapes/Europe_NUTS2_onshore.parquet",
-        "shapes/NLD_NUTS2_onshore.parquet",
-        "layouts_raster/europe.tif",
-        "layouts_point/NLD.csv",
+        "cutouts/MNE_2017.nc",
+        "shapes/EUROPE_L_C34_ADM1.parquet",
+        "shapes/EUROPE_S_C1_ADM1.parquet",
+        "layouts_raster/MNE.tif",
+        "layouts_point/MNE.csv",
         "tech_specs/wind_onshore_3MW.yaml",
     ]
     for file in files_to_copy:
