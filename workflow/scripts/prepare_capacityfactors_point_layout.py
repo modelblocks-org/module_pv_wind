@@ -2,7 +2,7 @@
 
 import geopandas as gpd
 import pandas as pd
-from _backend_atlite._aggregate_point_layout import cf_aggregated_from_point_layout
+from scripts._aggregate_point_layout import cf_aggregated_from_point_layout
 from _plots import create_map_capacityfactors, create_plot_overview
 from _schemas import PointLayout, Shapes
 from _utils import read_yaml
