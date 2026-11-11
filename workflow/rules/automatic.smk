@@ -4,7 +4,7 @@ if config["download_cutout"]:
 
     rule download_cutout:
         output:
-            "<resources>/automatic/cutout.nc",
+            f"<resources>/automatic/{{shape}}_{"_".join(config["cutout_params"]["time"])}.nc",
         conda:
             "../envs/atlite.yaml"
         params:
