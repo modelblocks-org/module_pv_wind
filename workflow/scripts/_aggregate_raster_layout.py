@@ -8,6 +8,8 @@ import xarray as xr
 from gregor.disaggregate import get_belongs_to_matrix
 from rasterio.features import rasterize
 
+from _utils import check_cutout_coverage, check_layout_coverage, clip_cutout, clip_layout
+
 
 def cf_aggregated_from_raster_layout(
     path_cutout: str | Path,
@@ -22,6 +24,12 @@ def cf_aggregated_from_raster_layout(
     cutout = atlite.Cutout(path_cutout)
     tech = tech_specs["tech"]
     specs = tech_specs["specs"]
+
+    # check coverage of cutout and shapes
+    check_cutout_coverage(cutout, shapes)
+    check_layout_coverage(layout, shapes)
+    cutout = clip_cutout(cutout, shapes)
+    layout = clip_layout(layout, shapes)
 
     # assign layout to shapes and cutout cells, then aggregate
     # layout_agg(shape_id, y, x)
