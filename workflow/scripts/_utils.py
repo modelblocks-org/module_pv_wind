@@ -6,13 +6,13 @@ from collections import namedtuple
 
 logger = logging.getLogger(__name__)
 
+bounds_tuple = namedtuple("bounds", ["minx", "miny", "maxx", "maxy"])
+
+
 def read_yaml(filepath):
     """Open a yaml file as python dictionary."""
     with open(filepath) as file:
         return yaml.safe_load(file)
-
-
-bounds_tuple = namedtuple("bounds", ["minx", "miny", "maxx", "maxy"])
 
 
 def get_shape_bounds(shapes, buffer=0.5):
@@ -85,18 +85,14 @@ def _check_bounds_coverage(bounds, crs, shapes, source, atol=1e-9):
     exceeded = [name for name, is_covered in covered.items() if not is_covered]
 
     if exceeded:
-        details = ", ".join(
-            f"{name}: {source}={getattr(source_bounds, name):g}, "
-            f"shapes={getattr(shape_bounds, name):g}"
-            for name in exceeded
-        )
-        logger.warning(
-            f"minx: {shape_bounds.minx:g}, {source}={getattr(source_bounds, 'minx'):g}\n",
-            f"miny: {shape_bounds.miny:g}, {source}={getattr(source_bounds, 'miny'):g}\n",
-            f"maxx: {shape_bounds.maxx:g}, {source}={getattr(source_bounds, 'maxx'):g}\n",
-            f"maxy: {shape_bounds.maxy:g}, {source}={getattr(source_bounds, 'maxy'):g}\n",
-        )
+        highlight = {
+            name: "!!!" if not is_covered else ""
+            for name, is_covered in covered.items()
+        }
         raise ValueError(
-            f"The {source} bounds do not cover the shapes along "
-            f"{', '.join(exceeded)}. {details}"
+            f"The {source} does not cover the requested shapes.\n"
+            f"minx: {shape_bounds.minx:g} (shapes) <-> {getattr(source_bounds, 'minx'):g} ({source}) {highlight['minx']} \n"
+            f"miny: {shape_bounds.miny:g} (shapes) <-> {getattr(source_bounds, 'miny'):g} ({source}) {highlight['miny']} \n"
+            f"maxx: {shape_bounds.maxx:g} (shapes) <-> {getattr(source_bounds, 'maxx'):g} ({source}) {highlight['maxx']} \n"
+            f"maxy: {shape_bounds.maxy:g} (shapes) <-> {getattr(source_bounds, 'maxy'):g} ({source}) {highlight['maxy']}"
         )
