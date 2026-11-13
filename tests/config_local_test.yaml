@@ -3,6 +3,6 @@ backend: atlite
 aggregate: True
 cutout_params:
   module: era5
-  x: [3.4, 7.2]
-  y: [50.7, 53.5]
+  x: [-35.6, 36.5]
+  y: [24.5, 74.6]
   time: ["2017-01-01", "2017-12-31"]

@@ -12,6 +12,7 @@ TEST_FILES = {
     "shapes/EUROPE_S_C1_ADM1.parquet": "https://zenodo.org/records/20765043/files/EUROPE_S_C1_ADM1.parquet?download=1",
     "shapes/EUROPE_L_C34_ADM1.parquet": "https://zenodo.org/records/20765043/files/EUROPE_L_C34_ADM1.parquet?download=1",
     "module_pv_wind_integration_test.zip": "https://surfdrive.surf.nl/public.php/dav/files/SPrSqw8c4B8HoKX/?accept=zip",
+    "module_pv_wind_local_test.zip": "https://surfdrive.surf.nl/public.php/dav/files/oerN7jnZQKSEK78/?accept=zip",
 }
 
 
@@ -32,12 +33,7 @@ def user_path() -> Path:
         urlretrieve(file_url, file_path)
 
         if file_path.suffix == ".zip":
-            # Extract all files in the top-level directory `module_pv_wind_integration_test`
-            # into user_dir.
-            with zipfile.ZipFile(file_path) as zfile:
-                zfile.extractall(user_dir)
-            for path in (user_dir / file_path.stem).iterdir():
-                shutil.move(path, user_dir / path.name)
-            (user_dir / file_path.stem).rmdir()
+            with zipfile.ZipFile(file_path, "r") as zfile:
+                zfile.extractall(file_path.parent)
 
     return user_dir
